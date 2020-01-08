@@ -1,6 +1,6 @@
 # Documentul de Proiectare a Soluţiei Aplicaţiei Software (Software Design Document)
 ### Version 1.0
-### 6 Noiembrie, 2019
+### 8 Ianuarie, 2020
 
 ### Caricatur App - Aplicație pentru crearea unei caricaturi
 
@@ -77,164 +77,54 @@ Proiectul nostru a fost proiectat după modelul de arhitectural Android Model Vi
 
 **5.2 Descrierea componentelor**
 
-Componenta Front-End contine activități pentru fiecare acțiune/fereastra. Aplicația se axeaza pe interactiunea cu utilizatorul, deoarece toate datele necesare sunt setate de către acesta. Partea de back-end, baza de date doar stocheaza datele necesare pentru autentificare, formularele de grading, leader board etc. care devin disponibile de asemenea in componenta front-end.
-
+Componenta View contine activități pentru fiecare acțiune/fereastra. Aplicația se axeaza pe interactiunea cu utilizatorul, deoarece toate datele necesare sunt setate de către acesta. Partea de back-end, componenta Model, se ocupa de realizarea caricaturii si salvarea acesteia in galeria telefonului.
 
 **5.3 Restricțiile de implementare**
 
 Modulele aplicației trebuie sa acopere următoarele restricții de implementare:
-* Componenta Front-End va fi dezvoltată utilizând limbajul de programare Java.
+* Componentele View si Model vor fi dezvoltate utilizând limbajul de programare Java.
 * Respectarea în scrierea codului a “Android code style guidelines”.
 * Interfața grafica va fi implementată folosind Android framework.
 
-**5.4.1 Interacțiunea dintre componente**
+**5.4.1 Diagrama claselor**
 
-![Untitled Diagram(1)](https://user-images.githubusercontent.com/48839945/68147485-ce905280-ff42-11e9-8731-75c62228dc24.png)
-
-
-**5.4.2 Diagrama claselor**
-
-![Untitled Diagram(3)](https://user-images.githubusercontent.com/48839945/68246889-644edf00-0022-11ea-9f65-8ea60f2f1f6c.png)
-
-
+![](https://i.ibb.co/syG84VV/f1638a8b.jpg)
 
 **6. Modelul interfeței cu utilizatorul**
     
-**6.1 Succesiunea interfețelor**
-
-In cadrul componentei front-end,  ferestrele aplicatiei sunt afisate respectand un flux stabilit.
-Acest flux este descris in figura de mai jos.
-
-![Untitled Diagram(2)](https://user-images.githubusercontent.com/48839945/68242453-39ac5880-0019-11ea-8a38-962bc10794ec.png)
-
-
-
-**6.2 Ferestrele aplicației**
+**6.1 Ferestrele aplicației**
 
 **6.2.1 Fereastra principala (Main)**
 
-Din fereastra principala, aplicatia poate fifolosita de utilizatorii neînregistrați pentru a 
-vizualiza leader-boardul (Leader board) împărțit pe runde (numarul de runde setat de catre admin). 
+Din aplicatia principala se selecteaza daca utilizatorul doreste sa incarce o poza din galerie sau sa faca o poza pe loc
 
-De asemenea cei care detin un cont in aplicatie (admin sau jury) se pot log (Log In).
+![](https://i.ibb.co/ZhNfx8C/Screenshot-2020-01-08-at-11-52-54.png)
 
-![74634679_2338944242902006_3850617203690831872_n](https://user-images.githubusercontent.com/48839945/68154575-71030280-ff50-11e9-821e-66830a80f010.jpg)
+**6.2.2 Fereastra de caricaturizare (ImageWorkActivity)**
 
-**6.2.1.1 Fereastra de log-in (Auth)**
+De aici utilizatorul vede aplicatia incarcata si are mai multe posibiltati:
 
-Din aceasta fereastra se pot conecta doua tipuri de utilizatori:
-* admin: cu credentialele “admin/adminmps”
-* jurat: cu credentialele “jury1/jury1mps” etc. in functie de numarul de jurati setati de admin in fereastra “Set Up Jury”.
+![](https://i.ibb.co/gmCHSMV/Screenshot-2020-01-08-at-11-53-17.png)
 
-![73388537_2474028722875416_1349589319811072000_n](https://user-images.githubusercontent.com/48839945/68154614-90019480-ff50-11e9-8138-698e1f1981af.jpg)
+Poate aplica un filtru de editare a pozei si apoi poate apasa pe butonul de caricaturizare care va genera o caricatura aleatoare folosind urmatoarele:
 
-**6.2.1.2 Fereastra de Leader Board (LeaderBoard)**
+* doua filtre de ochi se aleg aleator la fiecare ochi
+* 3 culori de buze: rosu, albastru si verde
 
-In aceasta fereastra poate avea acces orice utilizator, nu neaparat logat.
-In functie de numarul de runde setat de administrator, vor fi generate atatea liste:
+Rezultatul caricaturii poate fi vazut aici:
 
-![75264796_2578702008880711_5365468635894644736_n](https://user-images.githubusercontent.com/48839945/68291110-d0b4f700-0091-11ea-82cd-3da5a899d885.jpg)
+![](https://i.ibb.co/FnbKrKX/Screenshot-2020-01-08-at-11-53-37.png)
 
+Dupa obtinerea caricaturii, utilizatorul are doua optiuni: 
 
-**6.2.1.1.1 Fereastra pentru admin (AdminMenu)**
-
-In aceasta pagina are acces doar organizatorul concursului.
-Aici se afla toate setarile necesare bunei organizari ale concursului: inscriere participanti, setare numar de jurati, setare tip de concurs, setare numar de serii, setare ponderi categorii, start concurs (atunci cand toti juratii sunt logati), stop concurs (dupa ce toti juratii au votat) si vizualizarea tuturor participantilor dupa inscriere.
-
-De asemenea doar un cont de administrator poate fi conectat. Daca se doreste conectarea de pe un alt dispozitiv, trebuie ca cel conectat in acel moment sa se delogheze.
-
-![72657098_951409658579441_1666324857035423744_n](https://user-images.githubusercontent.com/48839945/68290063-fa6d1e80-008f-11ea-8c18-b42842c564d1.jpg)
-
-
-**6.2.1.1.1.1 Fereastra pentru setare număr jurați (Jury)**
-
-Aici organizatorul poate seta numarul de jurati din acest concurs.
-
-De asemenea, dupa ce setat un numar, in baza de date se genereaza tot atatea intrari (conturi de jurat).
-
-De exemplu, daca numarul setat este “2” conturile de jurat vor fi: jury1, jury2.
-
-Daca nu se seteaza niciun numar, se va considera “0”, adica niciun jurat nu se va putea loga/vota.
-
-![73422540_438604606859370_6273604024268750848_n](https://user-images.githubusercontent.com/48839945/68154728-d820b700-ff50-11e9-8b14-be0be91d8847.jpg)
-
-**6.2.1.1.1.2 Fereastra pentru setare concurs(ContestSetUp)**
-
-Aici sunt afisate numarul de runde: in functie de numarul de participanti inscrisi in concurs.
-
-Se alege tipul de concurs si numarul de serii in care acestia vor intra in concurs in cursul unei runde.
-
-Tot in aceasta fereastra se pot seta ponderile pentru criteriile de evaluare in cadrul acestui concurs: 0 - nu se ia in considerare la votare.
-
-![74237641_465034857463517_6259320943022178304_n](https://user-images.githubusercontent.com/48839945/68290155-212b5500-0090-11ea-97c0-9713dad5b8c0.jpg)
-
-
-**6.2.1.1.1.3 Fereastra pentru setare numar participanti și numele lor (Contestants)**
-
-Se seteaza numarul de participanti din cadrul acestui concurs si numele fiecaruia.
-
-![75534832_786764931752731_6144823939613851648_n](https://user-images.githubusercontent.com/48839945/68289970-d1e52480-008f-11ea-8406-7ebc927632a9.jpg)
-
-**6.2.1.1.1.4 Fereastra pentru vizualizarea participantilor**
-
-Aici admin-ul poate descalifica concurenti si de asemenea poate vedea lista participantilor.
-
-![74417327_554485751977324_5092059246988623872_n](https://user-images.githubusercontent.com/48839945/68290726-19b87b80-0091-11ea-9e1f-756b00463acd.png)
-
-
-**6.2.1.1.2 Fereastra pentru jurat - lista participantilor inscrisi (Grading)**
-
-In aceasta fereastra au acces doar juratii inregistrati (un numar fix de jurati setat de catre administrator). Se pot loga doar juratii care nu sunt conectati simultan. 
-
-Inainte ca juratul sa voteze, toti concurentii sunt colorati cu mov.
-
-Dupa ce juratul si-a exprimat votul, numele devine verde.
-
-Participantii descalificati sunt gri.
-
-Dupa ce a votat tot participantii disponibili, pentru a se considera punctajele acordate, un jurat trebuie sa apese pe “submit” pentru a retine in baza de date punctajele (doar atunci cand toti a acordat note tutuoror participantilor promovati).
-
-Butonul verde - votat
-Butonul gri - descalificat
-Butonul mov inchis - promovat, dar nevotat
-Butonul mov dechis - nepromovat
-
-![75412070_2447740558880745_7241562160977936384_n](https://user-images.githubusercontent.com/48839945/68154936-5715ef80-ff51-11e9-9654-c99fdb5cf3ac.jpg)
-
-
-**6.2.1.1.2.1 Fereastra pentru formularul de votare**
-
-In functie de criteriile de votare setate de catre administrator din fereastra "Set Up Contest", juratul acorda note unui participant. Pentru ca votul sa fie luat in considerare, trebuie la final sa apese "Done"
-
-![75439289_2492365454178964_5349044968717549568_n](https://user-images.githubusercontent.com/48839945/68155108-b1af4b80-ff51-11e9-8448-14923deb9f5e.jpg)
-
-
-**6.2.1.1.2 Fereastra pentru terminarea votului - submit**
-
-Ajuns aici, juratul si-a exprimat votul pentru toti participantii si a fost deconectat.
-
-
-“Return” inseamna intoarcerea la pagina principala.
-
-
-![submit](https://user-images.githubusercontent.com/48839945/68148086-fe8c2580-ff43-11e9-8505-50db98b79a97.jpg)
-
-**6.2.1.2.1 Fereastra pentru rundele**
-
-
-![71522450_417542135849512_7330499809712799744_n](https://user-images.githubusercontent.com/48839945/68297409-863a7700-009f-11ea-844e-adc8fdebf6f5.jpg)
-
-
-Aici este afisat leader boardul pt fiecare runda.
+* apasarea butonului de reset pentru resetarea pozei la starea initiala
+* apasarea butonului de salvarea a caricaturii, care readuce utiliazatorul la pagina initiala
 
 **7. Elemente de testare**
 **7.1 Elemente critice**
 
-Componenta critica a aplicatiei este interactiunea cu back-end-ul, FireBase. Fara server-ul
-functional, aplicatia este nefunctionala, deoarece stocarea datelor este facuta de catre
-server.
+Elementul critic al aplicatiei este reprezentat de API-ul de recunoastere faciala care se misca destul de greoi pe dispozitivile mai vechi. 
 
 **7.2 Alternative**
 
-Nu am gasit inca o alternativa.
-
+O alternativa la aceasta problema este API-ul dezvoltat de firebase care va fi testat si implementat in viitor daca se observa o imbunatatire a performantei cu acesta.
